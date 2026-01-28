@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أبطال اللغة: تميزي بالكلمة الأدق</title>
+    <style>
+        /* Base CSS Variables */
+        :root {
+            --primary-color: #AD1457;       /* Deep Pink */
+            --secondary-color: #f48fb1;     /* Light Pink */
+            --background-light: #fce4ec;    /* Very Light Pink */
+            --highlight-color: #ff5722;     /* Deep Orange */
+            --accent-color: #f06292;        /* Pink */
+            --bright-cyan: #00bcd4;         /* Bright Cyan */
+            --vibrant-purple: #673AB7;      /* Vibrant Purple */
+            --results-bg: #f8bbd0;          /* Soft Pink */
+            --text-dark: #880e4f;           /* Darker Pink */
+            --result-score-highlight: #CC0000;
+            --score-label-color: #880e4f;
+            --score-value-color: #D81B60;
+            --question-color: #0277bd;      /* Darker Light Blue */
+        }
+
+        /* Global Styles */
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap');
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #fff0f5; 
+            color: #1a1a1a;
+            margin: 0;
+            padding: 24px 0;
+            font-size: 24px; 
+            text-align: right;
+            background-image: radial-gradient(#f8bbd0 1px, transparent 1px);
+            background-size: 20px 20px; 
+        }
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 35px;
+            border-radius: 25px;
+            box-shadow: 0 15px 50px rgba(173, 20, 87, 0.1);
+            background-color: white; 
+            min-height: 80vh; 
+            border: 1px solid #ffebee;
+        }
+        
+        /* --- Landing Page Styles --- */
+        #landing-page {
+            text-align: center;
+            padding: 40px 30px;
+            border-radius: 30px;
+            background: linear-gradient(180deg, #ffffff 0%, #fce4ec 100%);
+            border: 2px solid #f8bbd0;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .landing-logo {
+            max-width: 220px;
+            height: auto;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 5px 5px rgba(0,0,0,0.1));
+        }
+        .landing-title {
+            font-size: 2.2em;
+            color: var(--bright-cyan);
+            font-weight: 900;
+            margin: 10px 0 20px 0;
+            line-height: 1.4;
+            text-shadow: 1px 1px 0px #b2ebf2;
+        }
+        .staff-card {
+            background-color: rgba(255, 255, 255, 0.6);
+            padding: 15px;
+            border-radius: 20px;
+            margin: 30px auto 0 auto;
+            max-width: 650px;
+            width: 90%;
+            border: 1px solid var(--secondary-color);
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            z-index: 2;
+        }
+        .staff-item {
+            flex: 1;
+            min-width: 200px;
+        }
+        .staff-role {
+            font-size: 0.85em;
+            color: #880e4f;
+            margin-bottom: 5px;
+            background-color: #fce4ec;
+            display: inline-block;
+            padding: 3px 12px;
+            border-radius: 15px;
+            font-weight: bold;
+        }
+        .staff-name {
+            font-size: 1.1em;
+            color: #2c3e50;
+            font-weight: bold;
+        }
+        
+        .landing-form-container {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            border-radius: 20px;
+            max-width: 550px;
+            width: 100%;
+            margin: 0 auto;
+            box-shadow: 0 5px 15px rgba(173, 20, 87, 0.05);
+            border: 2px solid var(--secondary-color);
+            z-index: 2;
+        }
+        .welcome-msg {
+            color: var(--primary-color);
+            font-size: 1.6em; 
+            margin-bottom: 5px;
+            font-weight: 900;
+        }
+        .input-instruction {
+            font-size: 1.3em;
+            color: #880e4f;
+            margin-bottom: 25px;
+            font-weight: 700;
+            border-bottom: 2px dashed #f48fb1;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+            display: flex; 
+            align-items: center;
+            justify-content: space-between; 
+            gap: 15px;
+            text-align: right;
+        }
+        .input-group label {
+            font-size: 1.1em; 
+            color: var(--bright-cyan);
+            flex-basis: 30%; 
+            font-weight: 900;
+            text-shadow: 1px 1px 0px #e0f7fa;
+        }
+        .input-group input[type="text"] {
+            padding: 12px;
+            font-size: 1em; 
+            border: 2px solid var(--secondary-color);
+            background-color: #fff;
+            width: 65%; 
+            font-weight: bold;
+            border-radius: 10px;
+            color: var(--primary-color);
+        }
+
+        /* --- Buttons Style --- */
+        .landing-btn, .stage-btn, #start-quiz-btn {
+            background: linear-gradient(45deg, #AD1457, #EC407A);
+            color: white;
+            padding: 15px 50px;
+            font-size: 1.2em;
+            border-radius: 12px; 
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 6px 15px rgba(173, 20, 87, 0.25);
+            transition: all 0.3s ease;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: bold;
+            display: block;
+            margin: 20px auto;
+            width: fit-content;
+            min-width: 250px;
+        }
+        .landing-btn:hover, .stage-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(173, 20, 87, 0.4);
+        }
+
+        /* Skill Description Header */
+        .skill-header {
+            background-color: #e0f2f1;
+            border: 2px solid #009688;
+            color: #00695c;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 900;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+            line-height: 1.6;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        /* Stage Titles */
+        .stage-title {
+            font-size: 1.8em;
+            color: var(--vibrant-purple);
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 25px;
+            text-shadow: 1px 1px 0px #fff;
+            border-bottom: 3px dashed var(--secondary-color);
+            padding-bottom: 10px;
+            display: inline-block;
+            width: 100%;
+        }
+
+        /* Scoreboard */
+        .score-board {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: var(--score-label-color);
+            margin-bottom: 30px;
+            padding: 18px;
+            border: 2px solid var(--accent-color);
+            border-radius: 15px;
+            background-color: #fff0f5;
+        }
+        .score-board span {
+            color: var(--score-value-color);
+            margin-left: 5px;
+        }
+        
+        .question {
+            margin-bottom: 30px;
+            padding: 25px;
+            background-color: #ffffff;
+            border-radius: 15px;
+            border-left: 6px solid var(--accent-color);
+            box-shadow: 0 5px 15px rgba(173, 20, 87, 0.05);
+            transition: transform 0.2s;
+        }
+        .question:hover {
+            transform: translateX(-5px);
+        }
+        .question p {
+            font-weight: 900; 
+            margin-top: 0;
+            font-size: 1.5em; 
+            color: var(--question-color); 
+            font-family: 'Calibri', sans-serif;
+        }
+
+        .option-btn {
+            display: block;
+            width: 100%;
+            padding: 18px 25px; 
+            margin: 10px 0;
+            border: 2px solid var(--secondary-color);
+            border-radius: 12px;
+            background-color: #fff;
+            cursor: pointer;
+            text-align: right;
+            transition: all 0.3s ease;
+            font-size: 1em; 
+            font-weight: bold;
+            color: #4a148c;
+        }
+        .option-btn:hover {
+            background-color: var(--background-light);
+        }
+        .correct {
+            background-color: #66BB6A !important; 
+            color: white !important;
+            border-color: #43A047 !important;
+        }
+        .incorrect {
+            background-color: #EF5350 !important;
+            color: white !important;
+            border-color: #E53935 !important;
+        }
+        
+        .results {
+            text-align: center;
+            margin-top: 30px;
+            padding: 40px;
+            background-color: var(--results-bg);
+            border-radius: 20px;
+            color: var(--vibrant-purple);
+            font-size: 1.15em;
+            font-weight: bold;
+            border: 3px solid var(--primary-color);
+        }
+        .results h2 {
+             color: var(--primary-color);
+             text-shadow: 1px 1px 2px white;
+        }
+        
+        .instruction-highlight-box {
+            text-align: center;
+            margin: 25px auto;
+            padding: 15px 30px;
+            background-color: #E0F7FA;
+            color: #006064; 
+            border: 2px dashed #0097A7;
+            border-radius: 15px;
+            font-size: 1.2em;
+            font-weight: 900;
+            width: fit-content;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        #final-message {
+            margin: 20px auto;
+            padding: 25px;
+            border: 3px dashed var(--bright-cyan);
+            border-radius: 15px;
+            background-color: #E0F7FA; 
+            font-size: 1.3em;
+            color: #00838f;
+            max-width: 85%;
+            box-shadow: 0 5px 15px rgba(0, 188, 212, 0.2);
+        }
+        
+        .feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 12px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body id="game-body" class="female-theme">
+
+<div class="container">
+    
+    <div id="landing-page" class="stage" style="display: block;">
+        
+        <img src="logo.png" alt="شعار اللعبة" class="landing-logo">
+        
+        <h1 class="landing-title">مسابقة لغوية: تميزي بالكلمة الأدق</h1>
+        
+        <div class="landing-form-container">
+            <h2 class="welcome-msg">أهلاً بكِ أيتها المتميزة!</h2>
+            <p class="input-instruction">الرجاء إدخال بياناتك للمتابعة:</p>
+            
+            <div class="input-group">
+                <label for="student-name">الاسم الثلاثي:</label>
+                <input type="text" id="student-name" placeholder="أدخلي اسمكِ الثلاثي هنا" required>
+            </div>
+            
+            <div class="input-group">
+                <label for="student-class">الصف والفصل:</label>
+                <input type="text" id="student-class" placeholder="مثال: الصف السادس ب" required>
+            </div>
+
+            <button class="landing-btn" onclick="checkInputsAndGoToIntro()">ابدئي التحدي ✨</button>
+        </div>
+
+        <div class="staff-card">
+            <div class="staff-item">
+                <div class="staff-role">معلمة المادة</div>
+                <div class="staff-name">د. ميمونه محمد مدخلي</div>
+            </div>
+            <div class="staff-item">
+                <div class="staff-role">قائدة المدرسة</div>
+                <div class="staff-name">أ. أماني عمرين عريشي</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="game-interface" id="game-interface" style="display: none;">
+        
+        <div class="score-board">
+            <div style="color: var(--score-label-color);">النقاط الحالية: <span id="current-score" style="color: var(--score-value-color);">0</span> 🌟</div>
+            <div style="color: var(--score-label-color);">الدرجة النهائية: <span id="max-score-display" style="color: var(--score-value-color);">43</span> نقطة.</div>
+        </div>
+
+        <div class="quiz-section">
+            <div id="stage-1" class="stage"></div>
+            <div id="stage-2-sentences" class="stage"></div>
+            <div id="stage-3" class="stage"></div>
+
+            <div id="results" class="results stage" style="display: none;">
+                <h2>🎉 مبروك! نهاية التحدي اللغوي 🎉</h2>
+                <p style="font-size: 1.5em; margin-bottom: 25px; color: var(--vibrant-purple);">لقد حصلتِ على مجموع نقاط قدره: <strong id="final-score" style="color:var(--result-score-highlight); font-size: 1.2em;">0</strong> نقطة من <span id="final-max-score" style="color:var(--primary-color);">43</span>.</p>
+                <div class="achievement-message" id="final-message"></div>
+                <p style="font-size: 1.2em; color: var(--bright-cyan); margin-top: 30px; font-weight: 900;">
+                    <span id="type-display"></span>: <br> 
+                    الاسم: <span id="display-name" class="student-data-highlight" style="color: var(--primary-color);"></span> <br> 
+                    الصف/الفصل: <span id="display-class" class="student-data-highlight" style="color: var(--primary-color);"></span> 
+                </p>
+                <button class="stage-btn" id="print-btn" onclick="printCertificate()">طباعة شهادة التميز 🖨️</button>
+                <button class="stage-btn" onclick="location.reload()" style="background-color: var(--secondary-color);">العب مجدداً 🔄</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    let score = 0;
+    const maxScore = 43; 
+    const pointValue = 1;
+
+    let studentName = "";
+    let studentClass = "";
+    const studentGender = "طالبة";
+
+    // --- الأسئلة ---
+    const questions = {
+        // المرحلة الأولى (10 أسئلة)
+        round1: [
+            { id: 'r1_1', q: "...... الطالب الفيلم التعليمي.", options: ["نظر", "شاهد"], a: 1, points: pointValue, answered: false, feedback_c: "أحسنتِ!", feedback_i: "خطأ. الأصح: شاهد." },
+            { id: 'r1_2', q: "...... الطالبة بنجاحها.", options: ["فرح", "سرور"], a: 1, points: pointValue, answered: false, feedback_c: "ممتازة!", feedback_i: "خطأ. الأصح: سرور." },
+            { id: 'r1_3', q: "...... المدير بالقرار.", options: ["قال", "صرح"], a: 1, points: pointValue, answered: false, feedback_c: "صحيح!", feedback_i: "خطأ. الأصح: صرح." },
+            { id: 'r1_4', q: "...... الطفل بهدوء.", options: ["مشى", "سار"], a: 1, points: pointValue, answered: false, feedback_c: "أحسنتِ!", feedback_i: "خطأ. الأصح: سار." },
+            { id: 'r1_5', q: "...... الطالب للحافلة.", options: ["أسرع", "جرى"], a: 1, points: pointValue, answered: false, feedback_c: "ممتازة!", feedback_i: "خطأ. الأصح: جرى." },
+            { id: 'r1_6', q: "...... الطلاب التجربة.", options: ["رأى", "شاهد"], a: 1, points: pointValue, answered: false, feedback_c: "صحيح!", feedback_i: "خطأ. الأصح: شاهد." },
+            { id: 'r1_7', q: "...... على فراق صديقه.", options: ["حزن", "أسى"], a: 1, points: pointValue, answered: false, feedback_c: "أحسنتِ!", feedback_i: "خطأ. الأصح: أسى." },
+            { id: 'r1_8', q: "...... بعد الجهد الطويل.", options: ["تعب", "إرهاق"], a: 1, points: pointValue, answered: false, feedback_c: "ممتازة!", feedback_i: "خطأ. الأصح: إرهاق." },
+            { id: 'r1_9', q: "...... في مكانه.", options: ["جلس", "قعد"], a: 0, points: pointValue, answered: false, feedback_c: "صحيح!", feedback_i: "خطأ. الأصح: جلس." },
+            { id: 'r1_10', q: "...... للنصيحة.", options: ["سمع", "أنصت"], a: 1, points: pointValue, answered: false, feedback_c: "أحسنتِ!", feedback_i: "خطأ. الأصح: أنصت." }
+        ],
+        
+        // المرحلة الثانية: الجولة الثانية (اختيار الجملة الصحيحة) (14 سؤال)
+        round2_sentences: [
+            { id: 's1', word: "سرور", options: ["شعر الطالب بسرور غامر بنجاحه.", "ذهب سرور إلى الحديقة."], a: 0, points: pointValue, answered: false },
+            { id: 's2', word: "شاهد", options: ["شاهد الجمهور المسرحية باهتمام.", "شاهد الولد الصوت العالي."], a: 0, points: pointValue, answered: false },
+            { id: 's3', word: "صرح", options: ["صرح المسؤول بموعد الافتتاح.", "صرح الطفل باللعب."], a: 0, points: pointValue, answered: false },
+            { id: 's4', word: "تأمل", options: ["تأمل المؤمن في بديع صنع الله.", "تأمل الولد الكرة."], a: 0, points: pointValue, answered: false },
+            { id: 's5', word: "ارتفع", options: ["ارتفع البناء عالياً في السماء.", "ارتفع الكتاب على الطاولة."], a: 0, points: pointValue, answered: false },
+            { id: 's6', word: "أنصت", options: ["أنصت المصلون لتلاوة الإمام.", "أنصت الرجل للكتاب."], a: 0, points: pointValue, answered: false },
+            { id: 's7', word: "أسرع", options: ["أسرع الطبيب لإنقاذ المريض.", "أسرع الجبل في مكانه."], a: 0, points: pointValue, answered: false },
+            { id: 's8', word: "فزع", options: ["فزع الطفل من صوت الرعد.", "فزع الطالب من النجاح."], a: 0, points: pointValue, answered: false },
+            { id: 's9', word: "فضل", options: ["فضل الله العلماء على الجهال.", "فضل السماء زرقاء."], a: 0, points: pointValue, answered: false },
+            { id: 's10', word: "التمس", options: ["التمس الرجل العذر لصديقه.", "التمس الولد الباب."], a: 0, points: pointValue, answered: false },
+            { id: 's11', word: "سعادة", options: ["غمرت السعادة قلوب الفائزين.", "انتشرت السعادة في الفضاء."], a: 0, points: pointValue, answered: false },
+            { id: 's12', word: "ذكر", options: ["ذكر المعلم أهمية العلم.", "ذكر الباب مفتوحاً."], a: 0, points: pointValue, answered: false },
+            { id: 's13', word: "اتجه", options: ["اتجهت القافلة نحو مكة.", "اتجه القلم للكتابة."], a: 0, points: pointValue, answered: false },
+            { id: 's14', word: "شرع", options: ["شرع المهندس في تصميم المبنى.", "شرع الولد في النوم."], a: 0, points: pointValue, answered: false }
+        ],
+
+        // المرحلة الثالثة (19 سؤال)
+        round3: [
+            { id: 'r3_1', q: "سياق علمي: ...... درجة الحرارة.", options: ["كبرت", "ارتفعت"], a: 1, points: pointValue, answered: false, feedback_c: "ممتازة!", feedback_i: "خطأ. الأصح: ارتفعت." },
+            { id: 'r3_2', q: "سياق قصصي: ...... الطفل في الطريق.", options: ["مشى", "سار"], a: 1, points: pointValue, answered: false, feedback_c: "أحسنتِ!", feedback_i: "خطأ. الأصح: سار." },
+            { id: 'r3_3', q: "سياق رسمي: ...... الوزير بالخبر.", options: ["قال", "صرح"], a: 1, points: pointValue, answered: false, feedback_c: "صحيح!", feedback_i: "خطأ. الأصح: صرح." },
+            { id: 'r3_4', q: "سياق وصفي: البحر ......", options: ["هادئ", "ساكن"], a: 1, points: pointValue, answered: false, feedback_c: "ممتازة!", feedback_i: "خطأ. الأصح: ساكن." },
+            { id: 'r3_5', q: "سياق علمي: ...... الضغط.", options: ["زاد", "ارتفع"], a: 1, points: pointValue, answered: false, feedback_c: "أحسنتِ!", feedback_i: "خطأ. الأصح: ارتفع." },
+            { id: 'r3_6', q: "سياق قصصي: ...... من الظلام.", options: ["خاف", "فزع"], a: 1, points: pointValue, answered: false, feedback_c: "صحيح!", feedback_i: "خطأ. الأصح: فزع." },
+            { id: 'r3_7', q: "سياق رسمي: ...... العذر.", options: ["طلب", "التمس"], a: 1, points: pointValue, answered: false, feedback_c: "ممتازة!", feedback_i: "خطأ. الأصح: التمس." },
+            { id: 'r3_8', q: "سياق وصفي: ...... الغروب.", options: ["نظر", "تأمل"], a: 1, points: pointValue, answered: false, feedback_c: "أحسنتِ!", feedback_i: "خطأ. الأصح: تأمل." },
+            { id: 'r3_9', q: "سياق علمي: ...... النبات.", options: ["كبر", "نما"], a: 1, points: pointValue, answered: false, feedback_c: "صحيح!", feedback_i: "خطأ. الأصح: نما." },
+            { id: 'r3_10', q: "سياق قصصي: ...... نحو البيت.", options: ["أسرع", "جرى"], a: 1, points: pointValue, answered: false, feedback_c: "ممتازة!", feedback_i: "خطأ. الأصح: جرى." },
+            { id: 'r3_11', q: "سياق رسمي: ...... السبب.", options: ["ذكر", "أوضح"], a: 1, points: pointValue, answered: false, feedback_c: "أحسنتِ!", feedback_i: "خطأ. الأصح: أوضح." },
+            { id: 'r3_12', q: "سياق وصفي: ...... بهدوء.", options: ["ضحك", "ابتسم"], a: 1, points: pointValue, answered: false, feedback_c: "ممتازة!", feedback_i: "خطأ. الأصح: ابتسم." },
+            { id: 'r3_13', q: "سياق علمي: ...... الصوت.", options: ["سمع", "لاحظ"], a: 1, points: pointValue, answered: false, feedback_c: "صحيح!", feedback_i: "خطأ. الأصح: لاحظ." },
+            { id: 'r3_14', q: "سياق قصصي: ...... إلى المدرسة.", options: ["ذهب", "اتجه"], a: 1, points: pointValue, answered: false, feedback_c: "أحسنتِ!", feedback_i: "خطأ. الأصح: اتجه." },
+            { id: 'r3_15', q: "سياق رسمي: ...... الاجتماع.", options: ["بدأ", "شرع"], a: 1, points: pointValue, answered: false, feedback_c: "ممتازة!", feedback_i: "خطأ. الأصح: شرع." },
+            { id: 'r3_16', q: "سياق وصفي: ...... عميق.", options: ["حزن", "أسى"], a: 1, points: pointValue, answered: false, feedback_c: "صحيح!", feedback_i: "خطأ. الأصح: أسى." },
+            { id: 'r3_17', q: "سياق علمي: ...... منسوب الماء.", options: ["زاد", "ارتفع"], a: 1, points: pointValue, answered: false, feedback_c: "أحسنتِ!", feedback_i: "خطأ. الأصح: ارتفع." },
+            { id: 'r3_18', q: "سياق قصصي: ...... في مكانه.", options: ["جلس", "استقر"], a: 1, points: pointValue, answered: false, feedback_c: "ممتازة!", feedback_i: "خطأ. الأصح: استقر." },
+            { id: 'r3_19', q: "سياق رسمي: ...... البيان.", options: ["قال", "أفاد"], a: 1, points: pointValue, answered: false, feedback_c: "صحيح!", feedback_i: "خطأ. الأصح: أفاد." }
+        ]
+    };
+    
+    // --- Helper Functions ---
+    function shuffle(array) {
+        let currentIndex = array.length, randomIndex;
+        while (currentIndex != 0) {
+            randomIndex = Math.floor(Math.random() * currentIndex);
+            currentIndex--;
+            [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+        }
+        return array;
+    }
+
+    function updateScore() {
+        document.getElementById('current-score').innerText = score;
+    }
+
+    function getAchievementMessage(score, maxScore) {
+        const percentage = (score / maxScore) * 100;
+        let message = "";
+        
+        if (percentage >= 90) {
+            message = `مبارك لك يا بطلة اللغة! درجتك ممتازة، أنتِ متميزة في دقة اختيار الكلمات.`;
+        } else if (percentage >= 70) {
+            message = `أداء رائع يا بطلة اللغة! لديك حس لغوي جيد جداً.`;
+        } else if (percentage >= 50) {
+            message = `أداء جيد يا بطلة. تحتاجين لمزيد من التدرب على الفروق الدقيقة بين الكلمات.`;
+        } else {
+            message = `بداية موفقة يا بطلة. اللغة العربية دقيقة، حاولي التركيز أكثر في معاني الكلمات.`;
+        }
+        return message;
+    }
+
+    function generateCertificateContent(score, maxScore, name, className) {
+        const title = 'شهادة تفوق لغوي';
+        const message = getAchievementMessage(score, maxScore).replace('يا بطلة اللغة', 'يا ابنتي'); 
+        return `
+            <div id="print-area" style="font-family: 'Tajawal', sans-serif; padding: 50px; border: 10px solid #AD1457; background-color: #fff0f5; margin: 20px; border-radius: 20px; box-shadow: 0 0 20px rgba(0,0,0,0.2);">
+                <div style="text-align: center; margin-bottom: 20px;"><img src="logo.png" style="height: 80px;" onerror="this.style.display='none'"></div>
+                <h1 class="certificate-title">${title}</h1>
+                <div class="certificate-text">
+                    <p style="font-size: 20pt; margin-bottom: 30px; color: #880e4f;">تُمنح هذه الشهادة للطالبة المبدعة:</p>
+                    <p>الاسم: <span class="certificate-highlight">${name}</span></p>
+                    <p>الصف/الفصل: <span class="certificate-highlight">${className}</span></p>
+                    <p style="margin-top: 30px; font-weight: 900; color: #4CAF50;">لقد حققت <span class="score-highlight-print">${score}</span> من <span style="font-size: 28pt; color: #CC0000; font-weight: 900;">${maxScore}</span> نقطة</p>
+                    <p style="margin-top: 40px; color: #AD1457; font-style: italic; font-weight: 700; font-size: 18pt;">" ${message} "</p>
+                    <div style="margin-top: 50px; display: flex; justify-content: space-around; text-align: center; font-size: 16pt; color: #333;">
+                        <div><p style="margin-bottom: 50px; color: #880e4f;">معلمة المادة</p><strong>د. ميمونه محمد مدخلي</strong></div>
+                        <div><p style="margin-bottom: 50px; color: #880e4f;">قائدة المدرسة</p><strong>أ. أماني عمرين عريشي</strong></div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    function printCertificate() {
+        const certificateHtml = generateCertificateContent(score, maxScore, studentName, studentClass);
+        const printWindow = window.open('', '', 'height=800,width=800');
+        printWindow.document.write(`<html><head><title>شهادة اللغة العربية</title><style>@import url("https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap"); @page { size: A4; margin: 0; } body { font-family: "Tajawal", sans-serif; direction: rtl; margin: 0; padding: 0; } #print-wrapper { width: 210mm; height: 297mm; padding: 10mm; box-sizing: border-box; display: flex; justify-content: center; align-items: center; } .certificate-title { font-size: 30pt; color: #AD1457; border-bottom: 4px solid #f48fb1; padding-bottom: 15px; margin-bottom: 30px; text-align: center; font-weight: 900; } .certificate-text { font-size: 18pt; margin-bottom: 20pt; line-height: 2; text-align: center; font-weight: 700; } .certificate-highlight { font-size: 24pt; color: #880e4f; font-weight: 900; margin: 0 10px; display: inline-block; } .score-highlight-print { font-size: 28pt; color: #4CAF50; font-weight: 900; margin: 0 10px; }</style></head><body>${certificateHtml}</body></html>`);
+        printWindow.document.close();
+        printWindow.onload = function() { printWindow.print(); };
+    }
+    
+    // --- Rendering Logic ---
+    function renderStage1() {
+        const container = document.getElementById('stage-1');
+        container.innerHTML = `
+            <div class="skill-header">تمييز المفردات المتشابهة في المعنى، واختيار الكلمة الأنسب بحسب السياق، ثم توظيفها في جمل مفيدة</div>
+            <h2 class="stage-title">المرحلة الأولى: اختاري الكلمة الأدق (10 أسئلة)</h2>
+            <div id="r1-questions"></div>
+            <button class="stage-btn" id="next-stage-1" onclick="checkAllAnswered(1, 10)">انتقلي للمرحلة التالية ➡️</button>
+        `;
+        const qContainer = document.getElementById('r1-questions');
+        shuffle(questions.round1).forEach((q, index) => {
+            const qDiv = document.createElement('div');
+            qDiv.className = 'question';
+            qDiv.id = `q-${q.id}`;
+            qDiv.innerHTML = `<p>${index + 1}. ${q.q}</p>`;
+            
+            // Randomize options for this question
+            let ops = q.options.map((opt, i) => ({ txt: opt, originalIdx: i }));
+            shuffle(ops);
+
+            ops.forEach((optObj) => {
+                const isCorrect = optObj.originalIdx === q.a;
+                qDiv.innerHTML += `<button class="option-btn" data-q="${q.id}" data-correct="${isCorrect}" onclick="selectAnswer(this, '${q.id}', ${isCorrect})">${optObj.txt}</button>`;
+            });
+            qDiv.innerHTML += `<div id="feedback-${q.id}" class="feedback"></div>`;
+            qContainer.appendChild(qDiv);
+        });
+        document.getElementById('current-score').innerText = score;
+    }
+
+    function renderStage2Sentences() {
+        const container = document.getElementById('stage-2-sentences');
+        container.innerHTML = `
+            <h2 class="stage-title">المرحلة الثانية: اختاري الجملة الصحيحة (14 سؤال)</h2>
+            <div class="instruction-highlight-box" style="margin-bottom: 20px;">اختاري الجملة التي توظف الكلمة بشكل صحيح ومفيد</div>
+            <div id="r2-questions"></div>
+            <button class="stage-btn" id="next-stage-2" onclick="checkAllAnswered(2, 14)">انتقلي للمرحلة التالية ➡️</button>
+        `;
+        const qContainer = document.getElementById('r2-questions');
+        questions.round2_sentences.forEach((q, index) => {
+            const qDiv = document.createElement('div');
+            qDiv.className = 'question';
+            qDiv.id = `q-${q.id}`;
+            qDiv.innerHTML = `<p>${index + 1}. الكلمة: <span style="color:var(--primary-color)">${q.word}</span></p>`;
+            
+            let ops = q.options.map((opt, i) => ({ txt: opt, originalIdx: i }));
+            shuffle(ops);
+            
+            ops.forEach((optObj) => {
+                const isCorrect = optObj.originalIdx === q.a;
+                qDiv.innerHTML += `<button class="option-btn" data-q="${q.id}" data-correct="${isCorrect}" onclick="selectAnswerRound2(this, '${q.id}', ${isCorrect})">${optObj.txt}</button>`;
+            });
+            qDiv.innerHTML += `<div id="feedback-${q.id}" class="feedback"></div>`;
+            qContainer.appendChild(qDiv);
+        });
+        document.getElementById('current-score').innerText = score;
+    }
+
+    // Special select function for Round 2
+    function selectAnswerRound2(button, qId, isCorrect) {
+        const qData = questions.round2_sentences.find(q => q.id === qId);
+        if (!qData || qData.answered) return;
+        
+        const feedbackDiv = document.getElementById(`feedback-${qId}`);
+        const qDiv = button.closest('.question');
+        qDiv.querySelectorAll('.option-btn').forEach(btn => btn.disabled = true);
+        
+        if (isCorrect) {
+            button.classList.add('correct');
+            score += qData.points;
+            feedbackDiv.style.backgroundColor = '#e8f5e9';
+            feedbackDiv.style.color = '#388E3C';
+            feedbackDiv.innerHTML = `✅ أحسنتِ!`;
+        } else {
+            button.classList.add('incorrect');
+            qDiv.querySelector(`[data-correct="true"]`).classList.add('correct');
+            feedbackDiv.style.backgroundColor = '#ffebee';
+            feedbackDiv.style.color = '#D32F2F';
+            feedbackDiv.innerHTML = `❌ إجابة خاطئة.`;
+        }
+        qData.answered = true;
+        updateScore();
+    }
+
+    function renderStage3() {
+        const container = document.getElementById('stage-3');
+        container.innerHTML = `
+            <h2 class="stage-title">المرحلة الثالثة: السياق يحدد المعنى (19 سؤال)</h2>
+            <div id="r3-questions"></div>
+            <button class="stage-btn" id="next-stage-3" onclick="checkAllAnswered(3, 19)">عرض النتيجة النهائية 🏆</button>
+        `;
+        const qContainer = document.getElementById('r3-questions');
+        shuffle(questions.round3).forEach((q, index) => {
+            const qDiv = document.createElement('div');
+            qDiv.className = 'question';
+            qDiv.id = `q-${q.id}`;
+            
+            // Format question with colors: Context in Black, Rest in Blue
+            let parts = q.q.split(':');
+            let questionHtml = '';
+            if(parts.length > 1) {
+                questionHtml = `<span style="color: black;">${parts[0]}:</span> ${parts[1]}`;
+            } else {
+                questionHtml = q.q;
+            }
+
+            qDiv.innerHTML = `<p>${index + 1}. ${questionHtml}</p>`;
+            
+            let ops = q.options.map((opt, i) => ({ txt: opt, originalIdx: i }));
+            shuffle(ops);
+
+            ops.forEach((optObj) => {
+                const isCorrect = optObj.originalIdx === q.a;
+                qDiv.innerHTML += `<button class="option-btn" data-q="${q.id}" data-o="${optObj.originalIdx}" data-correct="${isCorrect}" onclick="selectAnswer(this, '${q.id}', ${isCorrect})">${optObj.txt}</button>`;
+            });
+            qDiv.innerHTML += `<div id="feedback-${q.id}" class="feedback"></div>`;
+            qContainer.appendChild(qDiv);
+        });
+        document.getElementById('current-score').innerText = score;
+    }
+
+    // --- Shared Logic ---
+    function selectAnswer(button, qId, isCorrect) {
+        let qData = questions.round1.find(q => q.id === qId);
+        if(!qData) qData = questions.round3.find(q => q.id === qId);
+        
+        if (!qData || qData.answered) return;
+        
+        const feedbackDiv = document.getElementById(`feedback-${qId}`);
+        const qDiv = button.closest('.question');
+        qDiv.querySelectorAll('.option-btn').forEach(btn => btn.disabled = true);
+        
+        if (isCorrect) {
+            button.classList.add('correct');
+            score += qData.points;
+            feedbackDiv.style.backgroundColor = '#e8f5e9';
+            feedbackDiv.style.color = '#388E3C';
+            feedbackDiv.innerHTML = `✅ ${qData.feedback_c}`;
+        } else {
+            button.classList.add('incorrect');
+            qDiv.querySelector(`[data-correct="true"]`).classList.add('correct');
+            feedbackDiv.style.backgroundColor = '#ffebee';
+            feedbackDiv.style.color = '#D32F2F';
+            feedbackDiv.innerHTML = `❌ ${qData.feedback_i}`;
+        }
+        qData.answered = true;
+        updateScore();
+    }
+
+    function checkAllAnswered(stageIndex, totalQuestions) {
+        let unansweredCount = 0;
+        
+        if (stageIndex === 1) {
+            questions.round1.forEach(q => { if (!q.answered) unansweredCount++; });
+        } else if (stageIndex === 2) {
+            questions.round2_sentences.forEach(q => { if (!q.answered) unansweredCount++; });
+        } else if (stageIndex === 3) {
+            questions.round3.forEach(q => { if (!q.answered) unansweredCount++; });
+        }
+        
+        if (unansweredCount === 0) nextStage(stageIndex + 1);
+        else alert(`الرجاء الإجابة على جميع الأسئلة! متبقي ${unansweredCount}.`);
+    }
+
+    function checkInputsAndGoToIntro() {
+        studentName = document.getElementById('student-name').value.trim();
+        studentClass = document.getElementById('student-class').value.trim();
+        
+        if (studentName && studentClass) {
+            document.getElementById('landing-page').style.display = 'none';
+            document.getElementById('game-interface').style.display = 'block';
+            nextStage(1);
+        } else {
+            alert('الرجاء تعبئة جميع الحقول قبل البدء.');
+        }
+    }
+
+    function startQuiz() {}
+
+    function nextStage(stageNumber) {
+        document.getElementById('stage-1').style.display = 'none';
+        document.getElementById('stage-2-sentences').style.display = 'none';
+        document.getElementById('stage-3').style.display = 'none';
+        document.getElementById('results').style.display = 'none';
+        
+        if (stageNumber === 1) {
+            document.getElementById('stage-1').style.display = 'block';
+            renderStage1();
+        } else if (stageNumber === 2) {
+            document.getElementById('stage-2-sentences').style.display = 'block';
+            renderStage2Sentences();
+        } else if (stageNumber === 3) {
+            document.getElementById('stage-3').style.display = 'block';
+            renderStage3();
+        } else if (stageNumber === 4) {
+            document.querySelector('.score-board').style.display = 'none'; 
+            document.getElementById('results').style.display = 'block';
+            document.getElementById('final-score').innerText = score;
+            const finalMessageHtml = getAchievementMessage(score, maxScore);
+            document.getElementById('final-message').innerHTML = finalMessageHtml;
+            document.getElementById('display-name').innerText = studentName;
+            document.getElementById('display-class').innerText = studentClass;
+            document.getElementById('type-display').innerText = 'الطالبة';
+        }
+    }
+</script>
+
+</body>
+</html>
